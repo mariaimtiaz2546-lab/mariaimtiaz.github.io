@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maria Imtiaz | Digital Marketing Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --green:#1B4332;--green2:#2D6A4F;--green3:#40916C;
+  --cream:#F8F4EE;--white:#FFFFFF;--text:#1B4332;--muted:#4A7C59;
+  --accent:#B7E4C7;--gold:#C9A84C;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--green);color:var(--white);overflow-x:hidden}
+
+/* SVG Doodles */
+.doodle{position:absolute;pointer-events:none;opacity:.35}
+
+/* Loader */
+#loader{position:fixed;inset:0;z-index:9999;background:var(--green);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s ease}
+#loader.hide{opacity:0;pointer-events:none}
+.l-name{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,8vw,5rem);font-weight:300;letter-spacing:.1em;color:var(--white);opacity:0;animation:fadeIn 1s .3s forwards}
+.l-sub{font-size:.8rem;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-top:.5rem;opacity:0;animation:fadeIn 1s .7s forwards}
+.l-line{width:0;height:1px;background:var(--accent);margin-top:1.5rem;animation:expand 1.5s 1s ease forwards}
+@keyframes fadeIn{to{opacity:1}}
+@keyframes expand{to{width:200px}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* Nav */
+nav{position:fixed;top:0;width:100%;z-index:100;padding:1.25rem 3rem;display:flex;justify-content:space-between;align-items:center;background:rgba(27,67,50,.7);backdrop-filter:blur(12px);border-bottom:1px solid rgba(183,228,199,.1)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;letter-spacing:.05em;color:var(--white)}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.6);text-decoration:none;transition:color .3s}
+.nav-links a:hover{color:var(--white)}
+
+/* Hero */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden;padding:8rem 2rem 4rem}
+.hero-tag{font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:2rem;opacity:0;animation:fadeIn 1s .2s forwards}
+.hero-name{font-family:'Cormorant Garamond',serif;font-size:clamp(4rem,14vw,12rem);font-weight:300;line-height:.9;letter-spacing:-.01em;color:var(--white);opacity:0;animation:fadeIn 1.2s .4s forwards}
+.hero-name span{display:block}
+.hero-name .big{font-size:clamp(5rem,18vw,15rem);font-weight:300;line-height:.85}
+.hero-divider{width:80px;height:1px;background:var(--accent);margin:2rem auto;opacity:0;animation:fadeIn 1s .8s forwards}
+.hero-role{font-size:clamp(.8rem,1.5vw,1rem);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7);opacity:0;animation:fadeIn 1s 1s forwards;margin-bottom:2.5rem}
+.hero-cta{display:inline-block;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--white);border-bottom:1px solid var(--accent);padding-bottom:.3rem;text-decoration:none;cursor:pointer;background:none;border-top:none;border-left:none;border-right:none;font-family:'DM Sans',sans-serif;opacity:0;animation:fadeIn 1s 1.2s forwards;transition:color .3s}
+.hero-cta:hover{color:var(--accent)}
+
+/* Marquee */
+.marquee-wrap{background:var(--accent);padding:.75rem 0;overflow:hidden;white-space:nowrap}
+.marquee-track{display:inline-flex;animation:marquee 20s linear infinite}
+.marquee-item{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--green);padding:0 2rem;font-weight:600}
+.marquee-dot{color:var(--green2)}
+
+/* Sections */
+.section{padding:7rem 0;position:relative}
+.page{max-width:1100px;margin:0 auto;padding:0 3rem}
+.sec-label{font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem;display:block}
+.sec-title{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:.9;margin-bottom:3rem}
+.sec-title .line1{font-size:clamp(2.5rem,5vw,4rem);display:block}
+.sec-title .line2{font-size:clamp(4rem,9vw,8rem);display:block;font-style:italic}
+
+/* About */
+#about{background:var(--cream);color:var(--text)}
+#about .sec-label{color:var(--green2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.about-text p{font-size:1rem;line-height:1.9;color:#3a5a47;margin-bottom:1.25rem}
+.about-skills{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
+.skill-pill{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:.4rem 1rem;border:1px solid var(--green2);color:var(--green2);border-radius:50px}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.stat-box{border-top:1px solid rgba(27,67,50,.2);padding-top:1.5rem}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:300;color:var(--text);line-height:1}
+.stat-lbl{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:.4rem}
+
+/* Tools */
+#tools{background:var(--green)}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;border:1px solid rgba(183,228,199,.15)}
+.tool-item{padding:1.5rem 1rem;text-align:center;border:1px solid rgba(183,228,199,.1);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6);transition:all .3s}
+.tool-item:hover{background:rgba(183,228,199,.08);color:var(--white)}
+
+/* Experience */
+#experience{background:var(--green)}
+.exp-item{border-top:1px solid rgba(183,228,199,.2);padding:3rem 0;display:grid;grid-template-columns:1fr 2fr;gap:4rem;opacity:0;transform:translateY(20px);transition:all .7s ease}
+.exp-item.visible{opacity:1;transform:translateY(0)}
+.exp-left .exp-date{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:.5rem}
+.exp-left .exp-co{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:var(--white);margin-bottom:.25rem}
+.exp-left .exp-loc{font-size:.8rem;color:rgba(255,255,255,.5)}
+.exp-right .exp-role{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;font-style:italic;color:var(--white);margin-bottom:1.25rem}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:.75rem}
+.exp-bullets li{font-size:.9rem;line-height:1.7;color:rgba(255,255,255,.7);padding-left:1.25rem;position:relative}
+.exp-bullets li::before{content:'—';position:absolute;left:0;color:var(--accent)}
+
+/* Case Studies */
+#work{background:var(--cream);color:var(--text)}
+#work .sec-label{color:var(--green2)}
+.work-item{display:grid;grid-template-columns:1fr 1fr;gap:5rem;padding:4rem 0;border-top:1px solid rgba(27,67,50,.15);opacity:0;transform:translateY(20px);transition:all .7s ease}
+.work-item.visible{opacity:1;transform:translateY(0)}
+.work-item:nth-child(even){direction:rtl}
+.work-item:nth-child(even)>*{direction:ltr}
+.work-cat{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--green2);margin-bottom:.75rem}
+.work-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.5rem,3vw,2.25rem);font-weight:600;color:var(--text);line-height:1.2;margin-bottom:2rem}
+.opr-block{margin-bottom:1.5rem}
+.opr-label{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--green2);font-weight:600;margin-bottom:.4rem}
+.opr-text{font-size:.9rem;line-height:1.8;color:#3a5a47}
+.work-result{background:var(--green);color:var(--white);padding:1.25rem 1.5rem;border-radius:.5rem;font-size:.9rem;line-height:1.7;margin-top:1.5rem}
+.work-result strong{color:var(--accent)}
+.work-visual{background:var(--green);border-radius:1rem;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem 2rem;min-height:300px;position:relative;overflow:hidden}
+.work-tools{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
+.work-tool{font-size:.68rem;letter-spacing:.1em;padding:.3rem .75rem;border:1px solid rgba(27,67,50,.25);color:var(--green2);border-radius:50px}
+
+/* Certifications */
+#certs{background:var(--green)}
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.cert-item{border:1px solid rgba(183,228,199,.2);padding:2rem;border-radius:.75rem;transition:all .6s ease;opacity:0;transform:translateY(20px)}
+.cert-item.visible{opacity:1;transform:translateY(0)}
+.cert-item:hover{background:rgba(183,228,199,.06);border-color:rgba(183,228,199,.4)}
+.cert-issuer-badge{display:inline-block;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;padding:.3rem .8rem;border-radius:50px;margin-bottom:1rem;font-weight:600}
+.badge-meta{background:rgba(0,130,251,.15);color:#5BB8FF}
+.badge-google{background:rgba(52,168,83,.15);color:#6EE89A}
+.badge-uni{background:rgba(232,74,39,.15);color:#FFA07A}
+.cert-name{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:var(--white);line-height:1.4;margin-bottom:.4rem}
+.cert-date{font-size:.72rem;letter-spacing:.1em;color:var(--accent)}
+
+/* Contact */
+#contact{background:var(--green2);position:relative;overflow:hidden}
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.contact-left .c-title{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,7vw,6rem);font-weight:300;line-height:.9;color:var(--white)}
+.contact-left .c-title em{font-style:italic;color:var(--accent)}
+.contact-left p{margin-top:2rem;font-size:.9rem;line-height:1.8;color:rgba(255,255,255,.7);max-width:380px}
+.contact-links{display:flex;flex-direction:column;gap:1.5rem;margin-top:3rem}
+.c-link{display:flex;align-items:center;gap:1rem;text-decoration:none;color:var(--white);font-size:.85rem;padding-bottom:1rem;border-bottom:1px solid rgba(255,255,255,.1);transition:color .3s}
+.c-link:hover{color:var(--accent)}
+.c-link-icon{width:36px;height:36px;border:1px solid rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.c-link-icon svg{width:16px;height:16px}
+.contact-form{display:flex;flex-direction:column;gap:1.25rem}
+.cf-group{display:flex;flex-direction:column;gap:.4rem}
+.cf-group label{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.cf-group input,.cf-group textarea{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:.5rem;padding:.875rem 1rem;color:var(--white);font-family:'DM Sans',sans-serif;font-size:.9rem;transition:border-color .3s;resize:none}
+.cf-group input::placeholder,.cf-group textarea::placeholder{color:rgba(255,255,255,.3)}
+.cf-group input:focus,.cf-group textarea:focus{outline:none;border-color:var(--accent)}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.cf-btn{align-self:flex-start;padding:.875rem 2.5rem;background:var(--accent);color:var(--green);font-family:'DM Sans',sans-serif;font-weight:600;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;border:none;border-radius:50px;cursor:pointer;transition:all .3s}
+.cf-btn:hover{background:var(--white);transform:translateY(-2px)}
+
+/* Footer */
+footer{background:var(--green);padding:2rem 3rem;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(183,228,199,.1)}
+.ft-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:rgba(255,255,255,.5)}
+.ft-copy{font-size:.72rem;letter-spacing:.1em;color:rgba(255,255,255,.3)}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(25px);transition:all .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:768px){
+  .about-grid,.work-item,.contact-inner{grid-template-columns:1fr}
+  .work-item:nth-child(even){direction:ltr}
+  .nav-links{display:none}
+  .page{padding:0 1.5rem}
+  nav{padding:1rem 1.5rem}
+  .exp-item{grid-template-columns:1fr}
+  .cf-row{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:.5rem;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="l-name">Maria Imtiaz</div>
+  <div class="l-sub">Digital Marketing Portfolio</div>
+  <div class="l-line"></div>
+</div>
+
+<nav>
+  <div class="nav-logo">MI</div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'});return false">About</a></li>
+    <li><a href="#" onclick="document.getElementById('experience').scrollIntoView({behavior:'smooth'});return false">Experience</a></li>
+    <li><a href="#" onclick="document.getElementById('work').scrollIntoView({behavior:'smooth'});return false">Work</a></li>
+    <li><a href="#" onclick="document.getElementById('certs').scrollIntoView({behavior:'smooth'});return false">Certifications</a></li>
+    <li><a href="#" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});return false">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section id="hero">
+  <svg class="doodle" style="top:10%;left:5%;width:120px" viewBox="0 0 120 120"><path d="M20,60 C20,30 50,10 80,30 C110,50 100,90 70,100 C40,110 10,90 20,60Z" fill="none" stroke="#B7E4C7" stroke-width="1.5"/></svg>
+  <svg class="doodle" style="top:15%;right:8%;width:100px" viewBox="0 0 100 100"><path d="M10,50 Q30,10 50,50 Q70,90 90,50" fill="none" stroke="#B7E4C7" stroke-width="1.5"/></svg>
+  <svg class="doodle" style="bottom:20%;left:3%;width:80px" viewBox="0 0 80 80"><circle cx="40" cy="40" r="30" fill="none" stroke="#B7E4C7" stroke-width="1.5"/><circle cx="40" cy="40" r="15" fill="none" stroke="#B7E4C7" stroke-width="1"/></svg>
+  <svg class="doodle" style="bottom:15%;right:5%;width:140px" viewBox="0 0 140 140"><path d="M10,70 C10,30 50,5 90,20 C130,35 140,80 110,110 C80,140 10,110 10,70Z" fill="none" stroke="#B7E4C7" stroke-width="1.5"/></svg>
+  <div class="hero-tag">✦ Digital Marketing Specialist · Available for opportunities</div>
+  <div class="hero-name">
+    <span>MARIA</span>
+    <span class="big">IMTIAZ</span>
+  </div>
+  <div class="hero-divider"></div>
+  <div class="hero-role">Paid Ads · AI-Powered Marketing · Social Media · GEO</div>
+  <button class="hero-cta" onclick="document.getElementById('work').scrollIntoView({behavior:'smooth'})">View My Work ↓</button>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Paid Advertising</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Google Ads</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Meta Ads</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">AI Marketing</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">GEO</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Social Media</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Performance Max</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">SEO</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Email Automation</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">GA4</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Paid Advertising</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Google Ads</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Meta Ads</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">AI Marketing</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">GEO</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Social Media</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Performance Max</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">SEO</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Email Automation</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">GA4</span><span class="marquee-dot">✦</span>
+  </div>
+</div>
+
+<!-- About -->
+<section id="about" class="section">
+  <div class="page">
+    <span class="sec-label reveal">About Me</span>
+    <div class="sec-title reveal" style="color:var(--text)">
+      <span class="line1">Digital Marketer</span>
+      <span class="line2" style="color:var(--green2)">&amp; Strategist</span>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>Results-driven Digital Marketing Specialist with <strong>3+ years of experience</strong> across the UAE and Pakistan, specializing in paid advertising, social media marketing, and AI-powered marketing.</p>
+        <p>Meta Certified Digital Marketing Associate with proven expertise managing Meta Ads, Google Ads, TikTok, and LinkedIn campaigns — including AI-driven platforms like Meta Advantage+ and Google Performance Max.</p>
+        <p>Skilled in <strong>GEO (Generative Engine Optimization)</strong> to maximize brand visibility across ChatGPT, Google AI Overviews, Perplexity, and Gemini. Adept at translating business goals into data-driven campaigns that increase brand visibility, drive qualified traffic, and maximize ROI.</p>
+        <p>Based in Pakistan · Open to relocation — UK, USA, Australia, Europe &amp; beyond.</p>
+        <div class="about-skills">
+          <span class="skill-pill">Paid Ads</span>
+          <span class="skill-pill">AI Marketing</span>
+          <span class="skill-pill">GEO / AEO</span>
+          <span class="skill-pill">Social Media</span>
+          <span class="skill-pill">SEO</span>
+          <span class="skill-pill">Email Marketing</span>
+          <span class="skill-pill">GA4</span>
+          <span class="skill-pill">E-commerce</span>
+        </div>
+      </div>
+      <div class="about-stats reveal">
+        <div class="stat-box"><div class="stat-num">3+</div><div class="stat-lbl">Years Experience</div></div>
+        <div class="stat-box"><div class="stat-num">20+</div><div class="stat-lbl">Projects Delivered</div></div>
+        <div class="stat-box"><div class="stat-num">6</div><div class="stat-lbl">Certifications</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tools -->
+<section id="tools" class="section" style="padding:4rem 0">
+  <div class="page">
+    <span class="sec-label reveal">Tools &amp; Platforms</span>
+    <div class="tools-grid reveal">
+      <div class="tool-item">Google Ads</div>
+      <div class="tool-item">Meta Ads</div>
+      <div class="tool-item">TikTok Ads</div>
+      <div class="tool-item">LinkedIn Ads</div>
+      <div class="tool-item">GA4</div>
+      <div class="tool-item">Google Tag Manager</div>
+      <div class="tool-item">Meta Pixel</div>
+      <div class="tool-item">SEMrush</div>
+      <div class="tool-item">Ahrefs</div>
+      <div class="tool-item">HubSpot</div>
+      <div class="tool-item">Klaviyo</div>
+      <div class="tool-item">Mailchimp</div>
+      <div class="tool-item">ChatGPT</div>
+      <div class="tool-item">Jasper AI</div>
+      <div class="tool-item">Midjourney</div>
+      <div class="tool-item">Canva</div>
+      <div class="tool-item">WordPress</div>
+      <div class="tool-item">Shopify</div>
+      <div class="tool-item">Adobe CC</div>
+      <div class="tool-item">Hootsuite</div>
+      <div class="tool-item">Buffer</div>
+      <div class="tool-item">Google Search Console</div>
+      <div class="tool-item">Meta Business Suite</div>
+      <div class="tool-item">Notion</div>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section id="experience" class="section">
+  <div class="page">
+    <span class="sec-label reveal">Career</span>
+    <div class="sec-title reveal">
+      <span class="line1">Work</span>
+      <span class="line2">Experience</span>
+    </div>
+    <div class="exp-item">
+      <div class="exp-left">
+        <div class="exp-date">Oct 2022 – Aug 2024</div>
+        <div class="exp-co">Shurooq Media</div>
+        <div class="exp-loc">Dubai, UAE</div>
+      </div>
+      <div class="exp-right">
+        <div class="exp-role">Digital &amp; Social Media Marketing Manager</div>
+        <ul class="exp-bullets">
+          <li>Led full-funnel paid advertising across Google Ads, Meta &amp; Instagram for multiple client accounts using Meta Advantage+ and Performance Max</li>
+          <li>Integrated AI tools (ChatGPT, Jasper AI, Midjourney) into workflows — accelerating creative turnaround while maintaining brand consistency</li>
+          <li>Optimized content for GEO using structured data, schema markup &amp; FAQ formatting for visibility in ChatGPT, Google AI Overviews &amp; Perplexity</li>
+          <li>Designed and deployed email marketing campaigns tracking open rates, click-throughs, and conversions to refine targeting</li>
+          <li>Built monthly performance reports translating data into actionable campaign improvements</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-left">
+        <div class="exp-date">Jan 2021 – Nov 2021</div>
+        <div class="exp-co">Hassan &amp; Hussain Enterprises</div>
+        <div class="exp-loc">Islamabad, Pakistan</div>
+      </div>
+      <div class="exp-right">
+        <div class="exp-role">Social Media Marketing Manager</div>
+        <ul class="exp-bullets">
+          <li>Built and executed social media strategies across Facebook, Instagram &amp; LinkedIn, growing brand visibility and engagement</li>
+          <li>Planned and managed paid social campaigns on Meta — handling audience targeting, creative, budget &amp; optimization</li>
+          <li>Collaborated with niche influencers to amplify campaigns and expand organic reach</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-left">
+        <div class="exp-date">May 2019 – Jun 2020</div>
+        <div class="exp-co">Fiverr</div>
+        <div class="exp-loc">Remote</div>
+      </div>
+      <div class="exp-right">
+        <div class="exp-role">Freelance Web Designer &amp; Digital Consultant</div>
+        <ul class="exp-bullets">
+          <li>Designed and developed 20+ responsive Shopify &amp; WordPress websites with UI/UX focus and conversion-optimized layouts</li>
+          <li>Maintained 5-star average client rating through clear communication and on-time delivery</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Case Studies -->
+<section id="work" class="section" style="background:var(--cream);color:var(--text)">
+  <div class="page">
+    <span class="sec-label reveal" style="color:var(--green2)">Selected Work</span>
+    <div class="sec-title reveal" style="color:var(--text)">
+      <span class="line1">Case</span>
+      <span class="line2" style="color:var(--green2)">Studies</span>
+    </div>
+
+    <div class="work-item">
+      <div>
+        <div class="work-cat">Paid Social</div>
+        <div class="work-title">Cutting Through a Crowded Real Estate Market</div>
+        <div class="opr-block"><div class="opr-label">Objective</div><div class="opr-text">Generate qualified leads for a UAE real estate client on a lean budget, competing in a saturated paid media landscape.</div></div>
+        <div class="opr-block"><div class="opr-label">Process</div><div class="opr-text">Built full-funnel Meta campaigns using Advantage+ to find high-intent buyers and retargeting sequences to re-engage warm leads. Ran continuous A/B tests on creative and landing pages.</div></div>
+        <div class="work-result"><strong>Result:</strong> Lower cost-per-lead and a higher share of leads that converted to viewings.</div>
+        <div class="work-tools"><span class="work-tool">Meta Advantage+</span><span class="work-tool">Meta Business Suite</span><span class="work-tool">A/B Testing</span></div>
+      </div>
+      <div style="width:100%;background:#1B4332;border-radius:1rem;padding:2rem;border:1px solid rgba(183,228,199,.15)">
+        <div style="font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:#B7E4C7;margin-bottom:1.25rem">Campaign Metrics</div>
+        <div style="display:flex;flex-direction:column;gap:1rem">
+          <div><div style="display:flex;justify-content:space-between;font-size:.78rem;color:rgba(255,255,255,.6);margin-bottom:.4rem"><span>Cost Per Lead</span><span style="color:#6EE89A">↓ Reduced</span></div><div style="height:6px;background:rgba(255,255,255,.1);border-radius:3px"><div style="width:78%;height:100%;background:linear-gradient(90deg,#40916C,#B7E4C7);border-radius:3px"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:.78rem;color:rgba(255,255,255,.6);margin-bottom:.4rem"><span>Lead-to-Viewing Rate</span><span style="color:#6EE89A">↑ Improved</span></div><div style="height:6px;background:rgba(255,255,255,.1);border-radius:3px"><div style="width:65%;height:100%;background:linear-gradient(90deg,#40916C,#B7E4C7);border-radius:3px"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:.78rem;color:rgba(255,255,255,.6);margin-bottom:.4rem"><span>A/B Tests Run</span><span style="color:#B7E4C7">Continuous</span></div><div style="height:6px;background:rgba(255,255,255,.1);border-radius:3px"><div style="width:90%;height:100%;background:linear-gradient(90deg,#40916C,#B7E4C7);border-radius:3px"></div></div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.75rem">
+          <div style="background:rgba(183,228,199,.07);border-radius:.75rem;padding:1rem;text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:1.75rem;font-weight:600;color:#B7E4C7">Meta</div><div style="font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:.25rem">Advantage+</div></div>
+          <div style="background:rgba(183,228,199,.07);border-radius:.75rem;padding:1rem;text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:1.75rem;font-weight:600;color:#B7E4C7">UAE</div><div style="font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:.25rem">Real Estate</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-item">
+      <div>
+        <div class="work-cat">Paid Media</div>
+        <div class="work-title">Rebuilding a Funnel That Was Leaking Budget</div>
+        <div class="opr-block"><div class="opr-label">Objective</div><div class="opr-text">Fix a client spending entirely on cold top-of-funnel traffic with no retargeting or conversion tracking in place.</div></div>
+        <div class="opr-block"><div class="opr-label">Process</div><div class="opr-text">Restructured into a full funnel across Meta and Google Performance Max, added retargeting layers and implemented proper conversion tracking via GA4 and Meta Pixel.</div></div>
+        <div class="work-result"><strong>Result:</strong> Budget shifted toward what worked, lifting return on ad spend.</div>
+        <div class="work-tools"><span class="work-tool">Google Performance Max</span><span class="work-tool">Meta Ads</span><span class="work-tool">GA4</span></div>
+      </div>
+      <div style="width:100%;background:#1B4332;border-radius:1rem;padding:2rem;border:1px solid rgba(183,228,199,.15)">
+        <div style="font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:#B7E4C7;margin-bottom:1.25rem">Funnel Structure</div>
+        <div style="display:flex;flex-direction:column;gap:.75rem">
+          <div style="background:rgba(183,228,199,.12);border-radius:.5rem;padding:.875rem 1.25rem;display:flex;justify-content:space-between;align-items:center"><span style="font-size:.8rem;color:#fff">🔵 Top of Funnel</span><span style="font-size:.7rem;color:rgba(255,255,255,.5)">Awareness</span></div>
+          <div style="background:rgba(183,228,199,.08);border-radius:.5rem;padding:.875rem 1.25rem;display:flex;justify-content:space-between;align-items:center"><span style="font-size:.8rem;color:#fff">🟡 Mid Funnel</span><span style="font-size:.7rem;color:rgba(255,255,255,.5)">Retargeting</span></div>
+          <div style="background:rgba(183,228,199,.05);border-radius:.5rem;padding:.875rem 1.25rem;display:flex;justify-content:space-between;align-items:center"><span style="font-size:.8rem;color:#fff">🟢 Bottom Funnel</span><span style="font-size:.7rem;color:rgba(255,255,255,.5)">Conversion</span></div>
+        </div>
+        <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(183,228,199,.1);display:flex;justify-content:space-around">
+          <div style="text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:#B7E4C7">↑ ROAS</div><div style="font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:.2rem">Improved</div></div>
+          <div style="text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:#B7E4C7">GA4</div><div style="font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:.2rem">Tracked</div></div>
+          <div style="text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:#B7E4C7">PMax</div><div style="font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:.2rem">Google</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-item">
+      <div>
+        <div class="work-cat">Social Media</div>
+        <div class="work-title">Turning a Flat Feed Into an Active Community</div>
+        <div class="opr-block"><div class="opr-label">Objective</div><div class="opr-text">Transform an inconsistent brand social presence into a planned, engaging content strategy that drives community growth.</div></div>
+        <div class="opr-block"><div class="opr-label">Process</div><div class="opr-text">Rebuilt the content calendar around short-form reels, added active community management and implemented weekly format testing to identify what resonated.</div></div>
+        <div class="work-result"><strong>Result:</strong> Steady follower growth and stronger engagement, with several reels outperforming past content.</div>
+        <div class="work-tools"><span class="work-tool">Meta Business Suite</span><span class="work-tool">Canva</span><span class="work-tool">CapCut</span></div>
+      </div>
+      <div style="width:100%;background:#1B4332;border-radius:1rem;padding:2rem;border:1px solid rgba(183,228,199,.15)">
+        <div style="font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:#B7E4C7;margin-bottom:1.25rem">Community Growth</div>
+        <div style="display:flex;flex-direction:column;gap:.6rem;margin-bottom:1.5rem">
+          <div style="display:flex;align-items:center;gap:.75rem"><div style="width:36px;height:36px;background:rgba(183,228,199,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem">📸</div><div><div style="font-size:.8rem;color:#fff">Short-form Reels</div><div style="font-size:.68rem;color:rgba(255,255,255,.4)">Weekly format testing</div></div></div>
+          <div style="display:flex;align-items:center;gap:.75rem"><div style="width:36px;height:36px;background:rgba(183,228,199,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem">📅</div><div><div style="font-size:.8rem;color:#fff">Content Calendar</div><div style="font-size:.68rem;color:rgba(255,255,255,.4)">Planned &amp; consistent</div></div></div>
+          <div style="display:flex;align-items:center;gap:.75rem"><div style="width:36px;height:36px;background:rgba(183,228,199,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem">💬</div><div><div style="font-size:.8rem;color:#fff">Community Management</div><div style="font-size:.68rem;color:rgba(255,255,255,.4)">Active engagement</div></div></div>
+        </div>
+        <div style="background:rgba(183,228,199,.07);border-radius:.75rem;padding:1rem;display:flex;justify-content:space-around">
+          <div style="text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:#B7E4C7">↑</div><div style="font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:.2rem">Followers</div></div>
+          <div style="text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:#B7E4C7">↑</div><div style="font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:.2rem">Engagement</div></div>
+          <div style="text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:#B7E4C7">✦</div><div style="font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:.2rem">Top Reels</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-item">
+      <div>
+        <div class="work-cat">AI Marketing</div>
+        <div class="work-title">Scaling Content With AI Without Losing the Voice</div>
+        <div class="opr-block"><div class="opr-label">Objective</div><div class="opr-text">Increase content output across multiple accounts without sacrificing brand voice or quality.</div></div>
+        <div class="opr-block"><div class="opr-label">Process</div><div class="opr-text">Built AI tools into the content workflow — ChatGPT for first drafts, Midjourney for visual concepts — with human editing at every stage to protect brand voice.</div></div>
+        <div class="work-result"><strong>Result:</strong> Faster turnaround and more output, without dropping quality.</div>
+        <div class="work-tools"><span class="work-tool">ChatGPT</span><span class="work-tool">Midjourney</span><span class="work-tool">CapCut</span><span class="work-tool">Canva</span></div>
+      </div>
+      <div style="width:100%;background:#1B4332;border-radius:1rem;padding:2rem;border:1px solid rgba(183,228,199,.15)">
+        <div style="font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:#B7E4C7;margin-bottom:1.25rem">AI Workflow</div>
+        <div style="display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.5rem">
+          <div style="background:rgba(183,228,199,.08);border-radius:.5rem;padding:.75rem 1rem;display:flex;align-items:center;gap:.75rem"><span style="font-size:1rem">🤖</span><div><div style="font-size:.78rem;color:#fff;font-weight:500">ChatGPT</div><div style="font-size:.68rem;color:rgba(255,255,255,.4)">First drafts &amp; copy</div></div></div>
+          <div style="background:rgba(183,228,199,.08);border-radius:.5rem;padding:.75rem 1rem;display:flex;align-items:center;gap:.75rem"><span style="font-size:1rem">🎨</span><div><div style="font-size:.78rem;color:#fff;font-weight:500">Midjourney</div><div style="font-size:.68rem;color:rgba(255,255,255,.4)">Visual concepts</div></div></div>
+          <div style="background:rgba(183,228,199,.08);border-radius:.5rem;padding:.75rem 1rem;display:flex;align-items:center;gap:.75rem"><span style="font-size:1rem">✍️</span><div><div style="font-size:.78rem;color:#fff;font-weight:500">Human Editing</div><div style="font-size:.68rem;color:rgba(255,255,255,.4)">Brand voice protection</div></div></div>
+        </div>
+        <div style="background:rgba(183,228,199,.07);border-radius:.75rem;padding:1rem;text-align:center">
+          <div style="font-size:.72rem;color:rgba(255,255,255,.5);margin-bottom:.25rem">Outcome</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:#B7E4C7">Faster output · Same quality</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Certifications -->
+<section id="certs" class="section">
+  <div class="page">
+    <span class="sec-label reveal">Credentials</span>
+    <div class="sec-title reveal">
+      <span class="line1">Skills &amp;</span>
+      <span class="line2">Certifications</span>
+    </div>
+    <div class="certs-grid">
+      <div class="cert-item"><span class="cert-issuer-badge badge-meta">Meta</span><div class="cert-name">Meta Social Media Marketing Professional Certificate</div><div class="cert-date">Coursera · May 2026</div></div>
+      <div class="cert-item"><span class="cert-issuer-badge badge-meta">Meta</span><div class="cert-name">Meta Certified Digital Marketing Associate</div><div class="cert-date">Apr 2026 · Valid through Apr 2028</div></div>
+      <div class="cert-item"><span class="cert-issuer-badge badge-google">Google</span><div class="cert-name">Google Digital Marketing &amp; E-commerce Professional Certificate</div><div class="cert-date">Coursera · Aug 2025</div></div>
+      <div class="cert-item"><span class="cert-issuer-badge badge-google">Google</span><div class="cert-name">Think Outside the Inbox: Email Marketing</div><div class="cert-date">Google · Jul 2025</div></div>
+      <div class="cert-item"><span class="cert-issuer-badge badge-uni">University</span><div class="cert-name">Marketing in a Digital World</div><div class="cert-date">University of Illinois Urbana-Champaign · Aug 2020</div></div>
+      <div class="cert-item"><span class="cert-issuer-badge badge-google">Google</span><div class="cert-name">Google Digital Garage Certification</div><div class="cert-date">Google · Jun 2020</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="section">
+  <div class="page">
+    <div class="contact-inner">
+      <div class="contact-left reveal">
+        <div class="c-title">Let's<br><em>Connect!</em></div>
+        <p>Open to full-time roles in paid ads, PPC, and performance marketing. Based in Pakistan, open to relocation — UK, USA, Australia, Europe &amp; beyond.</p>
+        <div class="contact-links">
+          <a href="https://linkedin.com/in/maria-imtiaz-/" class="c-link" target="_blank">
+            <div class="c-link-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg></div>
+            linkedin.com/in/maria-imtiaz-/
+          </a>
+          <a href="mailto:mariaimtiaz5022@gmail.com" class="c-link">
+            <div class="c-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+            mariaimtiaz5022@gmail.com
+          </a>
+        </div>
+      </div>
+      <div class="contact-form reveal">
+        <div class="cf-row">
+          <div class="cf-group"><label>Name</label><input type="text" placeholder="Your name"></div>
+          <div class="cf-group"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+        </div>
+        <div class="cf-group"><label>Subject</label><input type="text" placeholder="Job opportunity / Collaboration"></div>
+        <div class="cf-group"><label>Message</label><textarea rows="5" placeholder="Tell me about the role or project..."></textarea></div>
+        <button class="cf-btn" onclick="this.textContent='Sent ✓';this.style.background='#B7E4C7'">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-name">Maria Imtiaz · Digital Marketing Specialist</div>
+  <div class="ft-copy">© 2026 Maria Imtiaz. All rights reserved.</div>
+</footer>
+
+<script>
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    const l=document.getElementById('loader');
+    l.classList.add('hide');
+    setTimeout(()=>l.remove(),900);
+  },2800);
+});
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}
+  });
+},{threshold:0.1});
+document.querySelectorAll('.reveal,.exp-item,.work-item,.cert-item').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
